@@ -17,3 +17,10 @@ Algorithms are evaluated by replaying the arithmetic program for each of the 1,0
 $\text{Score} = \sum\limits^{1000}_{p=1} |\text{program}_p|$
 
 The lower the score, the better the algorithm.
+
+## Setup
+
+fix this later, but
+
+1. uv run kaggle auth login and sign in
+2. uv run kaggle competitions download -c santa-2026 -p ./data/kaggle --unzip
