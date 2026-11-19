@@ -1,0 +1,17 @@
+[project]
+name = "the-elf-calculator"
+version = "0.1.0"
+description = "Optimization algorithm to minimize the number of operations taken on... Santa's Elf Calculator?"
+readme = "README.md"
+authors = [
+    { name = "Corey Michaud", email = "cor3y.michaud@gmail.com" }
+]
+requires-python = ">=3.15"
+dependencies = []
+
+[project.scripts]
+the-elf-calculator = "the_elf_calculator:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
