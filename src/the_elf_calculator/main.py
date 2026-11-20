@@ -1,4 +1,5 @@
 import pandas as pd
+import json
 
 from the_elf_calculator.config.paths import KAGGLE_DATA_PATH, SUBMISSION_DATA_PATH
 from the_elf_calculator.algorithm.solver import solve
@@ -19,13 +20,20 @@ def main():
         puzzles["value_limit"],
     )
 
+    # put code here to validate the submission df
+
     # Scoring on program column
     submission_score = evaluate(submission["program"])
     print(submission_score)
 
+    # Change strings to double strings in program
+    submission["program"] = submission["program"].apply(
+        lambda x: json.dumps(x, separators=(",", ":"))
+    )
+
     # Save submission file
     SUBMISSION_DATA_PATH.mkdir(parents=True, exist_ok=True)
-    submission.to_csv(SUBMISSION_DATA_PATH / "submission.csv")
+    submission.to_csv(SUBMISSION_DATA_PATH / "submission.csv", index=False)
 
 
 if "__name__" == "__main__":
