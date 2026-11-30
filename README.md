@@ -14,13 +14,56 @@
 
 Algorithms are evaluated by replaying the arithmetic program for each of the 1,000 scored puzzles. The score is the total number of instructions across all 1,000 programs.
 
-$\text{Score} = \sum\limits^{1000}_{p=1} |\text{program}_p|$
+$$
+\text{Score} = \sum\limits^{1000}_{p=1} |\text{program}_p|
+$$
 
 The lower the score, the better the algorithm.
 
+## Algorithm
+
+The solver first builds a small dictionary of useful numbers from the starting values using cheap arithmetic operations. It then processes each target, checking whether it can be constructed directly from existing numbers. If not, it tries building the target from a nearby multiple and a small remainder.
+
+As a fallback, the solver uses a base representation and Horner's method to construct the target one digit at a time:
+
+$$
+n = (((d_k b + d_{k-1})b + \cdots)b + d_0)
+$$
+
+It chooses the base with the lowest estimated instruction cost and reuses existing values and registers whenever possible. This allows intermediate calculations to be shared across targets while keeping the number of instructions and register usage low.
+
+```mermaid
+flowchart TD
+    A[Build arithmetic dictionary] --> B[Process next target]
+    B --> C{Already constructed?}
+    C -->|Yes| F[Next target]
+    C -->|No| D{Direct or near-multiple solution?}
+    D -->|Yes| E[Generate instructions]
+    D -->|No| G[Use Horner's method]
+    G --> E
+    E --> F
+    F --> B
+```
+
 ## Setup
 
-fix this later, but
+1. Install dependencies using `uv sync`.
+2. Authenticate with Kaggle:
 
-1. uv run kaggle auth login and sign in
-2. uv run kaggle competitions download -c santa-2026 -p ./data/kaggle --unzip
+   ```bash
+   uv run kaggle auth login
+   ```
+
+3. Download the competition data:
+
+   ```bash
+   uv run kaggle competitions download -c santa-2026 -p ./data/kaggle --unzip
+   ```
+
+4. Run the algorithm:
+
+   ```bash
+   uv run the-elf-calculator
+   ```
+
+The generated and validated submission will be saved to `data/submission/submission.csv`.
