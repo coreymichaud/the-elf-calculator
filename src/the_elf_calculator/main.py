@@ -20,8 +20,6 @@ def main():
         puzzles["value_limit"],
     )
 
-    # put code here to validate the submission df
-
     # Scoring on program column
     submission_score = evaluate(submission["program"])
     print(submission_score)
@@ -30,6 +28,8 @@ def main():
     submission["program"] = submission["program"].apply(
         lambda x: json.dumps(x, separators=(",", ":"))
     )
+
+    # put code here to validate the submission df
 
     # Save submission file
     SUBMISSION_DATA_PATH.mkdir(parents=True, exist_ok=True)
